@@ -1,0 +1,107 @@
+# MyTcl
+
+A Tcl/Tk editor, debugger, form designer and builder for Windows and Linux. Write [incr Tcl], snit and TclOO programs with completion and checks as you type. Debug them with breakpoints inside procs and methods, lay out their windows with the mouse, and build each one into a single executable.
+
+![MyTcl stopped at a breakpoint inside an [incr Tcl] method: the editor with breadcrumbs and reference counts, the code outline, and the Variables pane with the method's arguments and the object's variables](screenshot.png)
+
+**[Download the latest version](https://github.com/hanulso78/mytcl-release/releases/latest)**
+
+This repository only hosts the release files. Each release has a zip file for Windows and a tar.gz file for Linux.
+
+## Features
+
+**Editor**
+
+- Scintilla editor with syntax colors, folding, minimap, breadcrumbs and sticky lines (the heads of the blocks you are in stay at the top)
+- Completion and call tips for the commands, subcommands and options of Tcl, Tk, ttk, [incr Tcl], TclOO, snit, Tcllib, BWidget, BLT, TkTreeCtrl, Tktable, Tablelist, tkribbon and more, and for the widgets your code creates
+- Completion, go to definition (F12), peek definition (Alt+F12), find references and rename for your own procs, methods and classes
+- Checks as you type: braces and quotes left open, the wrong number of arguments, names that look mistyped, unused variables, `expr` without braces
+- Code outline, find in files, quick open (Ctrl+P), go to symbol, command palette, several carets and rectangular selection
+- Regular expression tester, file comparison, snippets, line tools, colors shown in their color
+- Files are read and saved in their own encoding and line endings (UTF-8, UTF-16, CP949, Shift-JIS and others)
+
+**Debugger**
+
+- Step into, over and out, run to cursor, pause and restart, for programs on Tcl 8.5, 8.6 and 9.0
+- Breakpoints inside procs and inside [incr Tcl], snit and TclOO methods, and in the event callbacks of Tk programs
+- Conditional breakpoints, pass counts and log points, breakpoints on a variable being written or a proc being entered, break on errors
+- Variables, Watch, Call Stack and Breakpoints panes, a debug console that runs Tcl in the stopped program, and a line profile
+- Child interpreters and threads are debugged too
+
+**Form designer**
+
+- Place Tk, ttk, BWidget, tkribbon, BLT, Tktable, TkTreeCtrl, Tablelist and mkWidgets widgets with the mouse, and set their options in a property pane
+- place, grid and pack layouts, a menu bar, a ribbon, tool bars, a status bar and dock panes
+- Double-click a widget to write its event proc. A form is saved as a `.ui` file, which is a plain Tcl script
+- Preview (F5) runs the form with its code
+
+**Builder**
+
+- Builds a single executable with tclkit (Tcl 8.5, 8.6 or 9.0), with build profiles such as Release and Debug
+- Finds the packages your scripts require and puts them in the executable
+- Windows version information, manifest and icon
+
+**Other**
+
+- Open, edit and save files on SFTP and FTP servers
+- Terminal pane, Tcl console, and the manuals of Tcl/Tk, Tcllib, Tklib, BWidget, BLT, TkTreeCtrl and more, with F1 on the word at the caret
+- Sessions that keep your open files, breakpoints, watches, run profiles and build settings
+- Nine color themes and an Options window for every setting
+
+## Screenshots
+
+**Form designer.** Drop widgets from the palette on the left onto the form, then set their properties and events on the right. The form is saved as `login.ui`, and its event procs go into `login.tcl` beside it.
+
+![The form designer with a sign-in form: the widget palette, the form and the property pane](screenshots/designer.png)
+
+**Regular expression tester (Edit › Regex).** Put the caret on a `regexp` or `regsub` command and open the tester. It takes the pattern and switches from the command and marks each match and group in the sample text. The command you end up with goes back into the editor.
+
+![The regular expression tester with four matches and five groups in a log](screenshots/regex.png)
+
+**Build Executable.** Choose the program type, the Tcl version of the runtime, the main script and the output file. The Files, Version and Steps tabs cover the files the program needs, its version information and the commands to run before and after building.
+
+![The Build Executable dialog](screenshots/builder.png)
+
+## Requirements
+
+- Windows 10 or 11, 64-bit
+- Linux x86_64 with glibc 2.28 or later (tested on AlmaLinux 8). It needs X11 or XWayland with the usual desktop libraries (libX11, libXft, fontconfig, freetype), and curl for remote files
+
+MyTcl brings its own Tcl/Tk 9 and the tclkits for building. To debug with another Tcl, choose its `tclsh` or `wish` in **Debug › Settings**.
+
+## Install
+
+**Windows:** download `mytcl-<version>-windows-x64.zip`, unzip it to any folder you can write to, and run `mytcl.exe`. No installation is needed.
+
+**Linux:** download `mytcl-<version>-linux-x86_64.tar.gz`, then:
+
+```
+tar xzf mytcl-<version>-linux-x86_64.tar.gz
+mytcl-<version>/mytcl
+```
+
+Settings are kept in `%APPDATA%\MyTcl` on Windows and in `~/.mytcl` on Linux.
+
+## Trial and license
+
+MyTcl runs as a 30-day trial with everything enabled from the first start. After the trial, the editor, the files, help, the console and Run keep working. The debugger, the form designer, the builder, remote files and the regex tester need a license key, which you enter in **Help › License**. The status bar shows the days left.
+
+## Update
+
+**Help › Check for Updates** looks for a newer release in this repository. MyTcl also checks once a day when it starts; you can turn this off in **Options › General**. To update, download the new archive and unpack it over the old folder. Your settings are kept.
+
+## Uninstall
+
+Close MyTcl and delete its folder. To remove its settings as well, delete `%APPDATA%\MyTcl` on Windows or `~/.mytcl` on Linux.
+
+## Privacy
+
+MyTcl does not collect or send usage data. It connects to the internet only to check for updates (the GitHub API of this repository) and to the SFTP and FTP servers you connect to yourself. The license key is checked on your computer.
+
+## License
+
+MyTcl is licensed under `EULA.txt` in the release. MyTcl includes software made by others under their own licenses: Tcl/Tk, [incr Tcl], Thread, SQLite, Scintilla and Lexilla, litehtml, Tcllib and Tklib, BWidget, BLT, Tablelist, TkTreeCtrl, Tktable, uchardet, curl, libssh2, OpenSSL (libcrypto), zlib, GNU make and others. `THIRD-PARTY-NOTICES.txt` lists them all with their license texts. The tkribbon packages that MyTcl's window is built with are linked into the executable and have their own license.
+
+## Contact
+
+Questions, problems and ideas: https://groups.google.com/g/mytcl2 (also **Help › Support Forum** in the program)
