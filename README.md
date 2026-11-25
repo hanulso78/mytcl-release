@@ -104,4 +104,4 @@ MyTcl is licensed under `EULA.txt` in the release. MyTcl includes software made 
 
 ## Contact
 
-Questions, problems and ideas: https://groups.google.com/g/mytcl2 (also **Help › Support Forum** in the program)
+Questions, problems and ideas: https://groups.google.com/g/mytcl (also **Help › Support Forum** in the program)
