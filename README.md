@@ -1,6 +1,8 @@
 # MyTcl
 
-A Tcl/Tk editor, debugger, form designer and builder for Windows and Linux. Write [incr Tcl], snit and TclOO programs with completion and checks as you type. Debug them with breakpoints inside procs and methods, lay out their windows with the mouse, and build each one into a single executable.
+A Tcl/Tk editor, debugger, form designer and builder for Windows and Linux. Write [incr Tcl], snit, TclOO and XOTcl programs with completion and checks as you type. Debug them with breakpoints inside procs and methods, lay out their windows with the mouse, and build each one into a single executable.
+
+MyTcl also writes, checks, runs and debugs **ns-2 network simulation scripts**. It draws a script's topology without running ns and runs parameter sweeps. See [ns-2 scripts](#ns-2-scripts).
 
 ![MyTcl stopped at a breakpoint inside an [incr Tcl] method: the editor with breadcrumbs and reference counts, the code outline, and the Variables pane with the method's arguments and the object's variables](screenshot.png)
 
@@ -23,7 +25,7 @@ This repository only hosts the release files. Each release has a zip file for Wi
 **Debugger**
 
 - Step into, over and out, run to cursor, pause and restart, for programs on Tcl 8.5, 8.6 and 9.0
-- Breakpoints inside procs and inside [incr Tcl], snit and TclOO methods, and in the event callbacks of Tk programs
+- Breakpoints inside procs and inside [incr Tcl], snit, TclOO, XOTcl/NX and OTcl methods, and in the event callbacks of Tk programs
 - Conditional breakpoints, pass counts and log points, breakpoints on a variable being written or a proc being entered, break on errors
 - Variables, Watch, Call Stack and Breakpoints panes, a debug console that runs Tcl in the stopped program, and a line profile
 - Child interpreters and threads are debugged too
@@ -40,6 +42,16 @@ This repository only hosts the release files. Each release has a zip file for Wi
 - Builds a single executable with tclkit (Tcl 8.5, 8.6 or 9.0), with build profiles such as Release and Debug
 - Finds the packages your scripts require and puts them in the executable
 - Windows version information, manifest and icon
+
+**ns-2 scripts**
+
+- Completion and call tips for ns-2.35 scripts: the classes after `new`; the commands of `$ns`, nodes, links, agents and applications; and variables such as `window_`, also inside `$ns at 1.0 "$ftp start"`
+- Checks for what ns runs without a word but is wrong: no `$ns run`, `finish` without `exit`, agents not attached or connected, applications never started, and mistyped class names. The quick fix (Ctrl+.) adds what is missing
+- Run (Ctrl+F5) runs the script with ns and shows the line of an error. Debug (F5) stops at breakpoints inside the script and the procs `$ns at` calls, with the simulation time. ns can also run inside WSL on Windows
+- Topology (Debug › Topology): the nodes, links, LANs and agents of the script, drawn as you type without running ns
+- Sweep (Debug › Sweep): runs the script once for each value of a variable (`set queue 20` → 5..40/5) and compares what the runs printed and what their traces tell in a table and a chart
+- Templates that run as they are: a TCP/UDP dumbbell, DropTail against RED, and an AODV wireless network. **Debug › Install ns-2** shows how to install ns on Windows (WSL) and Linux, and checks each step
+- The animations and traces open in [NAM Viewer](https://github.com/hanulso78/nam-viewer)
 
 **Other**
 
@@ -61,6 +73,18 @@ This repository only hosts the release files. Each release has a zip file for Wi
 **Build Executable.** Choose the program type, the Tcl version of the runtime, the main script and the output file. The Files, Version and Steps tabs cover the files the program needs, its version information and the commands to run before and after building.
 
 ![The Build Executable dialog](screenshots/builder.png)
+
+## ns-2 scripts
+
+**Topology and Run.** The ns-2 Topology pane draws the nodes, the links with their bandwidth and delay, the agents and applications, and which agent is connected to which, without running ns. Point at an item to see what it is; click it to go to its line. Run sends the script to ns (here, ns inside WSL), and the Output pane shows what it printed and the trace files it wrote.
+
+![A dumbbell script with its topology and the output of ns](screenshots/ns2-topology.png)
+
+**Parameter sweep.** Pick a variable the script sets and type its values. Each run uses a copy of the script in a folder of its own. Here, the bottleneck queue goes from 5 to 40 packets: the throughput rises and the drops fall. Click the title of a column to put it in the chart; a measure of another size goes on the axis at the right.
+
+![A sweep of the queue size: a table of the runs and a chart of throughput and drops](screenshots/ns2-sweep.png)
+
+ns-2 does not come with MyTcl. On Windows it runs inside WSL (Debian has the package `ns2`). On Linux, Debian and Ubuntu have the package; on other distributions, `tools/ns2-build.sh` builds ns 2.35 from its sources without root. **Debug › Install ns-2** walks through these steps.
 
 ## Requirements
 
@@ -96,7 +120,7 @@ Close MyTcl and delete its folder. To remove its settings as well, delete `%APPD
 
 ## Privacy
 
-MyTcl does not collect or send usage data. It connects to the internet only to check for updates (the GitHub API of this repository) and to the SFTP and FTP servers you connect to yourself. The license key is checked on your computer.
+MyTcl does not collect or send usage data. It connects to the internet only to check for updates (the GitHub API of this repository) and to the SFTP and FTP servers you connect to yourself. `tools/ns2-build.sh` downloads ns-allinone-2.35 from SourceForge when you run it. The license key is checked on your computer.
 
 ## License
 
