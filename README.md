@@ -20,15 +20,26 @@ This repository only hosts the release files. Each release has a zip file for Wi
 - Checks as you type: braces and quotes left open, the wrong number of arguments, names that look mistyped, unused variables, `expr` without braces
 - Code outline, find in files, quick open (Ctrl+P), go to symbol, command palette, several carets and rectangular selection
 - Regular expression tester, file comparison, snippets, line tools, colors shown in their color
+- Vim keys (Edit › Vim Keys): normal, insert and visual modes, motions, operators with text objects, registers, `.` to repeat, search and `:w :q :s/a/b/g`
+- A TODO pane with the TODO, FIXME and HACK comments of your files, and keys of your own for any command (Options › Keys)
 - Files are read and saved in their own encoding and line endings (UTF-8, UTF-16, CP949, Shift-JIS and others)
 
 **Debugger**
 
 - Step into, over and out, run to cursor, pause and restart, for programs on Tcl 8.5, 8.6 and 9.0
+- Set Next Statement (Ctrl+Shift+F10) goes on from another line of the proc, and Restart Frame calls the proc stopped in again with the same arguments
+- Apply on Save: saving a file redefines the procs and methods that changed in the running program, without starting it again
 - Breakpoints inside procs and inside [incr Tcl], snit, TclOO, XOTcl/NX and OTcl methods, and in the event callbacks of Tk programs
 - Conditional breakpoints, pass counts and log points, breakpoints on a variable being written or a proc being entered, break on errors
 - Variables, Watch, Call Stack and Breakpoints panes, a debug console that runs Tcl in the stopped program, and a line profile
 - Child interpreters and threads are debugged too
+- Tk Inspector: the widget tree of the running program, with the options, layout and bindings of a widget; click a widget in the program to pick it, and change its options while it runs
+- Remote debugging of a Tcl program on another computer, in a virtual machine or in a container
+
+**Tests and coverage**
+
+- A Tests pane for tcltest files: run all, the failed ones, one file or one test; debug a test; run them again when a file is saved
+- Coverage: the lines that never ran get a red bar in the margin, and a report shows each file with how much of it ran
 
 **Form designer**
 
@@ -120,7 +131,7 @@ Close MyTcl and delete its folder. To remove its settings as well, delete `%APPD
 
 ## Privacy
 
-MyTcl does not collect or send usage data. It connects to the internet only to check for updates (the GitHub API of this repository) and to the SFTP and FTP servers you connect to yourself. `tools/ns2-build.sh` downloads ns-allinone-2.35 from SourceForge when you run it. The license key is checked on your computer.
+MyTcl does not collect or send usage data. It connects to the internet only to check for updates (the GitHub API of this repository) and to the SFTP and FTP servers you connect to yourself. For remote debugging it listens on the port you choose, only while you use it. `tools/ns2-build.sh` downloads ns-allinone-2.35 from SourceForge when you run it. The license key is checked on your computer.
 
 ## License
 
