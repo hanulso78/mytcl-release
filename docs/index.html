@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyTcl - Tcl/Tk IDE for Windows and Linux</title>
+<meta name="description" content="MyTcl is a Tcl/Tk editor, debugger, form designer and builder for Windows and Linux.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+</head>
+<body>
+<header>
+	<a class="brand" href="./">MyTcl</a>
+	<nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://github.com/hanulso78/mytcl-release/releases/latest">Download</a></nav>
+</header>
+<main>
+	<h1>The Tcl/Tk IDE for Windows and Linux</h1>
+	<p class="lead">MyTcl is an editor, debugger, form designer and builder for Tcl/Tk. Write [incr Tcl], snit, TclOO and
+	XOTcl programs with completion and checks as you type, debug them with breakpoints inside procs and methods, lay
+	out their windows with the mouse, and build each one into a single executable.</p>
+	<div class="buttons">
+		<a class="button primary" href="https://github.com/hanulso78/mytcl-release/releases/latest">Download the free 30-day trial</a>
+		<a class="button" href="#pricing">Buy a license</a>
+	</div>
+	<img class="shot" src="images/screenshot.png" alt="MyTcl stopped at a breakpoint inside an [incr Tcl] method">
+
+	<h2 id="features">Features</h2>
+	<div class="features">
+		<div><h3>Editor</h3>Completion and call tips for Tcl, Tk, ttk, [incr Tcl], TclOO, snit, Tcllib and more; go to
+		definition, find references and rename; checks as you type; Vim keys.</div>
+		<div><h3>Debugger</h3>Breakpoints inside procs and methods, conditional breakpoints and log points, set next
+		statement, restart frame, apply on save, the Tk Inspector, child interpreters, threads and remote programs.
+		Tcl 8.5, 8.6 and 9.0.</div>
+		<div><h3>Form designer</h3>Place Tk, ttk, BWidget, BLT, Tablelist and other widgets with the mouse; place, grid
+		and pack; the form is a plain Tcl script.</div>
+		<div><h3>Builder</h3>A single executable with tclkit (Tcl 8.5, 8.6 or 9.0), with the packages your scripts
+		require, version information and an icon.</div>
+		<div><h3>Tests and coverage</h3>A Tests pane for tcltest files and the lines that never ran, marked in the
+		margin.</div>
+		<div><h3>ns-2</h3>Completion, checks, run and debug for ns-2 network simulation scripts, their topology drawn
+		without running ns, and parameter sweeps.</div>
+	</div>
+	<img class="shot" src="images/designer.png" alt="The form designer with a sign-in form">
+
+	<h2 id="pricing">Pricing</h2>
+	<p>Every feature is enabled for 30 days from the first start. After the trial, the editor, the files, help, the
+	console and Run keep working; the debugger, the form designer, the builder, remote files and the regex tester need a
+	license.</p>
+	<div class="plans">
+		<div class="plan">
+			<h3>Personal</h3>
+			<div class="price">$199</div>
+			<div class="tax">one-time, plus VAT or sales tax where it applies</div>
+			<ul>
+				<li>For one person, bought with their own money</li>
+				<li>On all the computers that person uses</li>
+				<li>Paid work on your own account (freelance) included</li>
+				<li>Perpetual, with one year of updates</li>
+			</ul>
+			<button class="button primary" data-price="pri_01m9qqkeckrr3nyq9d9n6gy8bc">Buy Personal</button>
+		</div>
+		<div class="plan">
+			<h3>Company</h3>
+			<div class="price">$990</div>
+			<div class="tax">one-time, plus VAT or sales tax where it applies</div>
+			<ul>
+				<li>For every developer of one company, school or other organization</li>
+				<li>Needed when an organization pays for it or its people use it for its work</li>
+				<li>On any computers</li>
+				<li>Perpetual, with one year of updates</li>
+			</ul>
+			<button class="button primary" data-price="pri_01m9qqsrx06ny738ksw6jwpz1g">Buy Company</button>
+		</div>
+	</div>
+	<p class="note">A license is perpetual: the versions of MyTcl released within a year of the purchase keep working
+	forever. A version released after that year needs a renewal for the features above.</p>
+	<p class="note">After you pay, the license key is sent by email to the address you gave at checkout within one
+	business day, in your name (or your organization's, for a Company license). Enter it in Help › License.
+	The order is handled by our online reseller Paddle.com, the Merchant of Record for all our orders, which also
+	handles payment, taxes and invoices.</p>
+
+	<h2>Questions</h2>
+	<p>Email <a href="mailto:inhak.min@gmail.com">inhak.min@gmail.com</a>, or ask in the
+	<a href="https://groups.google.com/g/mytcl">support forum</a>.</p>
+</main>
+<footer>
+	<a href="terms.html">Terms</a><a href="refund.html">Refund policy</a><a href="privacy.html">Privacy policy</a>
+	<a href="https://github.com/hanulso78/mytcl-release">GitHub</a>
+	<div>© 2026 Inhak Min, Daejeon, Republic of Korea</div>
+</footer>
+<script>
+// The client-side token of Paddle (public; it starts with live_): the buy buttons open the checkout with it
+const PADDLE_TOKEN = "";
+const buttons = document.querySelectorAll("button[data-price]");
+if (PADDLE_TOKEN && window.Paddle) {
+	Paddle.Initialize({ token: PADDLE_TOKEN });
+	buttons.forEach(b => b.addEventListener("click", () =>
+		Paddle.Checkout.open({ items: [{ priceId: b.dataset.price, quantity: 1 }] })));
+} else {
+	buttons.forEach(b => { b.disabled = true; b.textContent = "Coming soon"; });
+}
+</script>
+</body>
+</html>
