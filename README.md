@@ -121,6 +121,10 @@ Settings are kept in `%APPDATA%\MyTcl` on Windows and in `~/.mytcl` on Linux.
 
 MyTcl runs as a 30-day trial with everything enabled from the first start. After the trial, the editor, the files, help, the console and Run keep working. The debugger, the form designer, the builder, remote files and the regex tester need a license key, which you enter in **Help › License**. The status bar shows the days left.
 
+A license is perpetual and includes one year of updates: the versions released within a year of the purchase keep working forever. A version released after that year needs a renewal of the license for the features above; the editor keeps working without it.
+
+**Getting a license.** The payment system is not ready yet. For a personal license (one developer), sponsor the project on [GitHub Sponsors](https://github.com/sponsors/hanulso78) with a one-time amount of $199, then send your GitHub user name and the name to put on the license through the [support forum](https://groups.google.com/g/mytcl). A license key is sent back to you.
+
 ## Update
 
 **Help › Check for Updates** looks for a newer release in this repository. MyTcl also checks once a day when it starts; you can turn this off in **Options › General**. To update, download the new archive and unpack it over the old folder. Your settings are kept.
