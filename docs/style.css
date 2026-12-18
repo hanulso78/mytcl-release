@@ -9,7 +9,7 @@ body {
 }
 a { color: var(--accent); }
 header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
 header .brand { font-weight: 700; font-size: 20px; color: var(--fg); text-decoration: none; }
 header nav a { margin-left: 18px; color: var(--muted); text-decoration: none; }
 header nav a:hover { color: var(--fg); }
