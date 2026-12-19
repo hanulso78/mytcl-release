@@ -125,7 +125,7 @@ MyTcl runs as a 30-day trial with everything enabled from the first start. After
 
 A license is perpetual and includes one year of updates: the versions released within a year of the purchase keep working forever. A version released after that year needs a renewal of the license for the features above; the editor keeps working without it.
 
-**Getting a license.** Buy a Personal license ($99, for one person) or a Company license ($990, for every developer of one organization) on the [pricing page](https://shop.tcltk.co.kr/mytcl-release/#pricing). Orders are handled by Paddle.com, our reseller, which sends you a receipt; the license key is emailed to you. Until the checkout opens, you can get a personal license by sponsoring the project on [GitHub Sponsors](https://github.com/sponsors/hanulso78) with a one-time amount of $99, then emailing your GitHub user name and the name to put on the license to inhak.min@gmail.com.
+**Getting a license.** Buy a Personal license ($99, for one person) or a Company license ($990, for every developer of one organization) on the [pricing page](https://shop.tcltk.co.kr/mytcl-release/#pricing). Orders are handled by Paddle.com, our reseller, which sends you a receipt; the license key is emailed to you.
 
 ## Update
 
